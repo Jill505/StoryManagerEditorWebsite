@@ -1,0 +1,248 @@
+body:has(#loader) .editor { visibility: hidden; }
+.editor {
+    width: min(94%, 1280px);
+    margin: 0 auto;
+    height: calc(100dvh - 55px);
+    min-height: 440px;
+    padding: clamp(12px, 3vh, 36px) 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 106px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "files ." "sheet languages" "rows .";
+    gap: 12px;
+    font-size: 15px;
+}
+.editor * { box-sizing: border-box; }
+.file-tools, .row-tools, .editor aside {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.file-tools { grid-area: files; }
+.file-name {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-width: 0;
+}
+.editor .file-name button.name-label {
+    background: none;
+    box-shadow: none;
+    padding: 0 4px;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.file-name .name-label:hover { text-decoration: underline; }
+.file-name label {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    background: white;
+    border: 1px solid;
+    padding-right: 8px;
+}
+.editor .file-name input { min-width: 0; width: min(14rem, 35vw); }
+.file-name .green { flex: none; }
+.row-tools { grid-area: rows; }
+.row-tools span { margin-right: auto; font-size: 14px; }
+.editor aside { grid-area: languages; flex-direction: column; flex-wrap: nowrap; }
+.editor button {
+    border: 0;
+    font-weight: bold;
+    font-size: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.editor button:not(.grip) {
+    min-height: 42px;
+    padding: 8px 17px;
+    background: var(--art, url("../images/editor/button_reguler.png")) center / 307.5% 737.46% no-repeat;
+    box-shadow: -2px 2px;
+}
+.editor button.green { --art: url("../images/editor/button_green.png"); }
+.editor button.red { --art: url("../images/editor/button_red.png"); }
+.editor button.blue { --art: url("../images/editor/button_blue.png"); }
+.editor aside button { width: 100%; }
+.editor button[aria-pressed="true"] { outline: 3px solid #ffea00; outline-offset: 1px; }
+.editor button:disabled { cursor: not-allowed; opacity: .7; }
+.editor button:enabled:hover { filter: brightness(1.08); }
+.editor button:enabled:active:not(.grip) { transform: translate(-2px,2px); box-shadow: none; }
+.sheet {
+    grid-area: sheet;
+    position: relative;
+    padding: 12px 12px 14px 18px;
+    background: url("../images/editor/background_windows.png") 51.72% 43.77% / 136.39% 186.99% no-repeat;
+}
+.sheet-scroll {
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: rgb(255 255 255 / 83%);
+}
+.editor table { width: 100%; min-width: 650px; table-layout: fixed; border-spacing: 0; }
+.editor .number { width: 74px; }
+.editor .command { width: clamp(315px, 32vw, 390px); }
+.editor th, .editor td {
+    text-align: left;
+    height: 48px;
+    padding: 4px 10px;
+    border-bottom: 1px solid rgb(0 0 0 / 24%);
+    border-right: 1px solid rgb(0 0 0 / 15%);
+}
+.editor thead th { position: sticky; top: 0; z-index: 1; background: #d2d2d2; height: 39px; }
+.editor th:first-child { text-align: center; padding: 0; }
+.editor tbody tr:hover { background: rgb(0 0 0 / 4%); }
+.editor tbody tr.selected { background: rgb(255 234 0 / 15%); box-shadow: inset 4px 0 #ffea00; }
+.editor .grip { background: transparent; width: 100%; height: 100%; cursor: grab; font-variant-numeric: tabular-nums; }
+.grip span { margin-right: 6px; }
+.editor input, .editor select {
+    width: 100%;
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    font-size: inherit;
+    background: transparent;
+}
+.editor select { cursor: pointer; border-color: rgb(0 0 0 / 25%); }
+.editor input:focus, .editor select:focus { background: white; }
+@media (max-width: 880px) {
+    .editor {
+        grid-template-areas: "files" "languages" "sheet" "rows";
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto auto minmax(180px,1fr) auto;
+        gap: 8px;
+        font-size: 14px;
+    }
+    .editor aside { flex-direction: row; gap: 6px; }
+    .editor aside button { flex: 1; white-space: nowrap; }
+    .editor button:not(.grip) { padding: 6px 8px; min-height: 38px; }
+    .row-tools, .file-tools { gap: 7px; }
+    .row-tools span { order: 1; }
+    .sheet { padding: 8px; }
+}
+
+.editor aside {
+    overflow: auto;
+    padding: 5px;
+    margin: -5px;
+}
+.editor aside button { flex-shrink: 0; overflow-wrap: anywhere; }
+.editor .parameters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 6px;
+    padding-block: 3px;
+}
+.editor .parameters input { border-color: rgb(0 0 0 / 25%); }
+.editor .parameters input::placeholder, .editor .no-parameters { color: rgb(0 0 0 / 65%); }
+.editor .no-parameters { padding-inline: 8px; }
+@media (max-width: 880px) {
+    .editor aside button { flex: 1 0 auto; width: auto; }
+}
+
+.editor .language {
+    width: 100%;
+    flex: none;
+}
+.language small { display: block; font-size: 12px; }
+.language-actions {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows .15s, visibility 0s .15s;
+}
+.language-actions > div { overflow: hidden; min-height: 0; }
+.editor .language-actions button:not(.grip) {
+    display: block;
+    width: calc(100% - 4px);
+    margin: 8px 2px 3px;
+    padding: 6px 2px;
+    min-height: 35px;
+    font-size: 14px;
+}
+.language:hover .language-actions {
+    visibility: visible;
+    grid-template-rows: 1fr;
+    transition-delay: 0.35s;
+}
+.language:has(:focus-visible) .language-actions {
+    visibility: visible;
+    grid-template-rows: 1fr;
+    transition-delay: 0s;
+}
+@media (hover: none) {
+    .language:focus-within .language-actions {
+        visibility: visible;
+        grid-template-rows: 1fr;
+        transition-delay: 0s;
+    }
+}
+.editor button[aria-disabled="true"],
+.editor button[aria-disabled="true"]:enabled:hover {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: .55;
+}
+@media (max-width: 880px) {
+    .editor aside { align-items: flex-start; }
+    .editor .language { width: max-content; min-width: 92px; }
+    .editor .language > button { width: 100%; }
+}
+
+body:has(#loader) .start-panel { visibility: hidden; }
+.start-panel {
+    position: relative;
+    box-sizing: border-box;
+    width: min(92%, 1160px);
+    height: calc(100dvh - 55px - 8vh);
+    min-height: 285px;
+    margin: 4vh auto;
+    border: 2px solid currentColor;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: url("../images/base-color.png") center / 100% 100%;
+}
+.start-panel img { width: clamp(76px, 17vmin, 136px); }
+.start-panel input[type=file] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.start-panel:focus-within { outline: 3px solid #ffea00; outline-offset: 3px; }
+.start-actions {
+    text-align: center;
+    padding: 0 10px;
+    font-size: clamp(16px, 2.3vw, 28px);
+    line-height: 1.7;
+}
+.start-actions button, .start-actions label {
+    color: LinkText;
+    font: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.start-actions button { position: relative; z-index: 1; }
+.start-panel [role=status] { position: absolute; bottom: 8%; text-align: center; }
+
+
+.editor td.unknown-command { background-color: rgb(255 0 0 / 50%); }
+.editor td.unknown-command :is(input, select):focus { background-color: transparent; }
+
+

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AKTools Extension｜劇本編輯器</title>
+    <base href="./" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
+    <link href="_framework/dotnet.118kvsqem5.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-pfSLSfYuvY4pJXYhewj19TY+vAbae7MkPQFzOkIoBAg=" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/preview.css" />
+    <link rel="stylesheet" href="css/info.css" />
+    <!-- If you add any scoped CSS files, uncomment the following to load them
+    <link href="StoryManagerEditorWebsite.styles.css" rel="stylesheet" /> -->
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.118kvsqem5.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.rjbmzc4jpg.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.r2kbxkuujc.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/dotnet.118kvsqem5.js": "sha256-pfSLSfYuvY4pJXYhewj19TY+vAbae7MkPQFzOkIoBAg=",
+    "./_framework/dotnet.js": "sha256-pfSLSfYuvY4pJXYhewj19TY+vAbae7MkPQFzOkIoBAg=",
+    "./_framework/dotnet.native.js": "sha256-95bE510j3EADMNW2OKa/DMBhu8N632dl5HGeBfXNEf4=",
+    "./_framework/dotnet.native.rjbmzc4jpg.js": "sha256-95bE510j3EADMNW2OKa/DMBhu8N632dl5HGeBfXNEf4=",
+    "./_framework/dotnet.runtime.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU=",
+    "./_framework/dotnet.runtime.r2kbxkuujc.js": "sha256-YyudibIWETMKrLb+nAZdJ+xDY7HY6BWf6s32UAdcvCU="
+  }
+}</script>
+</head>
+
+<body>
+    <svg class="background-texture" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- Use 62 full 32px repeats to avoid the half-step at the PNG edges. -->
+            <pattern id="texture" patternUnits="userSpaceOnUse" width="1984" height="1984" patternTransform="scale(0.5)" overflow="hidden">
+                <image href="images/texture.png" width="2000" height="2000" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#texture)" />
+    </svg>
+    <div id="app"><span hidden id="boot-placeholder"></span></div>
+    <div id="loader" role="progressbar" aria-label="載入中" aria-valuenow="0" data-version="0.3.2">
+        <span id="loading-percent">0%</span>
+        <span id="loading-version">v0.0.0</span>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="preview.js"></script>
+    <script src="info.js"></script>
+    <script src="motion.js"></script>
+    <script src="loading.js"></script>
+    <script src="file-name.js"></script>
+    <script src="_framework/blazor.webassembly.sqtsbfbg9z.js"></script>
+</body>
+
+</html>
+

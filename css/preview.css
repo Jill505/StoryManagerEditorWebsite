@@ -1,0 +1,74 @@
+.story-preview {
+    width: min(94%, 1100px);
+    min-height: 100dvh;
+    margin: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px 0;
+    overflow-wrap: anywhere;
+}
+.preview-info, .story-preview .assets {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.preview-info > :first-child { margin-right: auto; }
+.story-preview button {
+    font: inherit;
+    padding: 8px 18px;
+    background: url("../images/editor/button_reguler.png") center / 307.5% 737.46% no-repeat;
+    border: 0;
+    box-shadow: -2px 2px;
+    cursor: pointer;
+}
+.story-preview button:disabled { opacity: .5; cursor: default; }
+.story-preview button:enabled:hover { outline: 3px solid #ffea00; }
+.story-preview .stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    min-height: 280px;
+    max-height: 65dvh;
+    background: url("../images/base-color.png") center / cover;
+    overflow: hidden;
+    outline: 2px solid;
+}
+.story-preview .stage[data-solid="Black"] { background: black; }
+.story-preview .stage[data-solid="White"] { background: white; }
+.story-preview .stage.theater { box-shadow: inset 0 7vh black, inset 0 -7vh black; }
+.story-preview .assets { position: absolute; inset: 14% 6% auto; }
+.story-preview .assets span { background: white; padding: 6px; }
+.story-preview .dialogue {
+    position: absolute;
+    inset: auto 6% 12%;
+    max-height: 60%;
+    padding: 1em 1.4em;
+    overflow: auto;
+    background: rgb(0 0 0 / 85%);
+    color: white;
+    white-space: pre-wrap;
+    font-size: clamp(17px, 2vw, 25px);
+}
+.story-preview .dialogue strong { color: #ffea00; font-size: .85em; }
+.story-preview .curtain { position: absolute; inset: 0; background: black; opacity: 0; pointer-events: none; }
+.story-preview .curtain.closed { opacity: 1; }
+.story-preview .choices {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow: auto;
+    padding: 1rem;
+}
+.story-preview .choices button:first-child { margin-top: auto; }
+.story-preview .choices button:last-child { margin-bottom: auto; }
+@media (prefers-reduced-motion: no-preference) {
+    .story-preview .curtain { transition: opacity .45s; }
+    .story-preview .dialogue > div, .story-preview .choices { animation: enter-up .2s ease-out; }
+}
